@@ -1,0 +1,21 @@
+diff --git a/android_webview/browser/aw_browser_process.cc b/android_webview/browser/aw_browser_process.cc
+index 5acae9be7e5f4..f41140a5453ba 100644
+--- a/android_webview/browser/aw_browser_process.cc
++++ b/android_webview/browser/aw_browser_process.cc
+@@ -6,6 +6,7 @@
+ 
+ #include "android_webview/browser/aw_browser_context.h"
+ #include "android_webview/browser/aw_content_browser_client.h"
++#include "android_webview/browser/aw_devtools_server.h"
+ #include "android_webview/browser/aw_enterprise_authentication_app_link_manager.h"
+ #include "android_webview/browser/component_updater/registration.h"
+ #include "android_webview/browser/lifecycle/aw_contents_lifecycle_notifier.h"
+@@ -130,6 +131,8 @@ void AwBrowserProcess::PreMainMessageLoopRun() {
+   // Trigger async initialization of OSCrypt key providers.
+   os_crypt_async_->GetInstance(base::DoNothing());
+ 
++  StartAwDevToolsServer();
++
+   InitSafeBrowsing();
+ }
+ 
